@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .campo {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: #007bff;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .erro {
+            background-color: #ffe6e6;
+            color: #cc0000;
+            border: 1px solid #ffcccc;
+        }
+
+        .sucesso {
+            background-color: #e6f4ea;
+            color: #1e7e34;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <h1>Calculadora de IMC</h1>
+        
+        <form id="form-imc">
+            <div class="campo">
+                <label for="peso">Peso (kg)</label>
+                <input type="number" id="peso" step="0.1" placeholder="Ex: 70.5" required>
+            </div>
+
+            <div class="campo">
+                <label for="altura">Altura (m)</label>
+                <input type="number" id="altura" step="0.01" placeholder="Ex: 1.75" required>
+            </div>
+
+            <button type="submit">Calcular IMC</button>
+        </form>
+
+        <div id="resultado"></div>
+    </main>
+
+    <script>
+        const form = document.getElementById('form-imc');
+        const inputPeso = document.getElementById('peso');
+        const inputAltura = document.getElementById('altura');
+        const divResultado = document.getElementById('resultado');
+
+        form.addEventListener('submit', function(evento) {
+            evento.preventDefault(); // Evita o recarregamento da página
+
+            const peso = parseFloat(inputPeso.value);
+            const altura = parseFloat(inputAltura.value);
+
+            // Validação básica
+            if (isNaN(peso) || isNaN(altura) || peso <= 0 || altura <= 0) {
+                exibirMensagem('Por favor, insira valores válidos maiores que zero.', 'erro');
+                return;
+            }
+
+            const imc = peso / (altura * altura);
+            const classificacao = obterClassificacao(imc);
+
+            exibirMensagem(`Seu IMC é ${imc.toFixed(2)} (${classificacao}).`, 'sucesso');
+        });
+
+        function obterClassificacao(imc) {
+            if (imc < 18.5) return 'Abaixo do peso';
+            if (imc < 24.9) return 'Peso normal';
+            if (imc < 29.9) return 'Sobrepeso';
+            if (imc < 34.9) return 'Obesidade Grau I';
+            if (imc < 39.9) return 'Obesidade Grau II';
+            return 'Obesidade Grau III';
+        }
+
+        function exibirMensagem(texto, tipo) {
+            divResultado.textContent = texto;
+            divResultado.className = tipo;
+            divResultado.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
