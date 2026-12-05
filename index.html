@@ -143,20 +143,23 @@
                 return;
             }
 
-            const imc = peso / (altura * altura);
-            const classificacao = obterClassificacao(imc);
+        // Fórmula matemática do IMC: divide o peso (em kg) pelo quadrado da altura (altura * altura, em metros).
+        // Exemplo: para 70 kg e 1,75 m -> 70 / (1,75 * 1,75) = 70 / 3,0625 ≈ 22,86
+        const imc = peso / (altura * altura);
+        const classificacao = obterClassificacao(imc);
 
-            exibirMensagem(`Seu IMC é ${imc.toFixed(2)} (${classificacao}).`, 'sucesso');
-        });
+        exibirMensagem(`Seu IMC é ${imc.toFixed(2)} (${classificacao}).`, 'sucesso');
+    });
 
-        function obterClassificacao(imc) {
-            if (imc < 18.5) return 'Abaixo do peso';
-            if (imc < 24.9) return 'Peso normal';
-            if (imc < 29.9) return 'Sobrepeso';
-            if (imc < 34.9) return 'Obesidade Grau I';
-            if (imc < 39.9) return 'Obesidade Grau II';
-            return 'Obesidade Grau III';
-        }
+    // Função que compara o valor numérico do IMC com as faixas padrão da OMS para retornar a classificação
+    function obterClassificacao(imc) {
+        if (imc < 18.5) return 'Abaixo do peso';
+        if (imc < 24.9) return 'Peso normal';
+        if (imc < 29.9) return 'Sobrepeso';
+        if (imc < 34.9) return 'Obesidade Grau I';
+        if (imc < 39.9) return 'Obesidade Grau II';
+        return 'Obesidade Grau III';
+    }
 
         function exibirMensagem(texto, tipo) {
             divResultado.textContent = texto;
